@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Domestic Performance Cars | Technical Comparison</title>
+    <meta
+      name="description"
+      content="A technical comparison of current gas-powered domestic performance cars sold in the U.S."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="Primary">
+        <a class="brand" href="#top" aria-label="Domestic Performance Cars home">
+          <span class="brand-mark" aria-hidden="true">DPC</span>
+          <span>Domestic Performance Cars</span>
+        </a>
+        <div class="nav-links">
+          <a href="#compare">Compare</a>
+          <a href="#garage">Garage</a>
+          <a href="#sources">Sources</a>
+        </div>
+      </nav>
+
+      <section class="hero-grid" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">Gas-powered U.S. performance cars | 2026 snapshot</p>
+          <h1>Domestic performance cars compared for people who read the hardware.</h1>
+          <p class="lede">
+            Sort the numbers, filter the layouts, and compare the engineering choices behind
+            America's current Corvette, Mustang, Charger SIXPACK, and Cadillac Blackwing machines.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#compare">Open comparison</a>
+            <a class="button secondary" href="#garage">Scan model cards</a>
+          </div>
+        </div>
+        <div class="instrument-panel" aria-label="Comparison dataset summary">
+          <div class="gauge-row">
+            <span class="gauge-label">Highest output</span>
+            <strong id="hero-hp">--</strong>
+          </div>
+          <div class="gauge-row">
+            <span class="gauge-label">Manual choices</span>
+            <strong id="hero-manuals">--</strong>
+          </div>
+          <div class="gauge-row">
+            <span class="gauge-label">Brands</span>
+            <strong>4</strong>
+          </div>
+          <div class="trace" aria-hidden="true"></div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="section intro-strip" aria-label="Best fit summaries">
+        <div class="section-heading">
+          <p class="eyebrow">Quick picks</p>
+          <h2>Best For</h2>
+        </div>
+        <div class="best-grid" id="best-grid"></div>
+      </section>
+
+      <section class="section compare-section" id="compare">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">Interactive table</p>
+            <h2>Comparison Matrix</h2>
+          </div>
+          <p class="count" id="result-count">0 vehicles</p>
+        </div>
+
+        <form class="filters" id="filters" aria-label="Vehicle filters">
+          <label>
+            Brand
+            <select id="make-filter" name="make">
+              <option value="all">All brands</option>
+            </select>
+          </label>
+          <label>
+            Body
+            <select id="body-filter" name="bodyStyle">
+              <option value="all">All bodies</option>
+            </select>
+          </label>
+          <label>
+            Drivetrain
+            <select id="drivetrain-filter" name="drivetrain">
+              <option value="all">All drivetrains</option>
+            </select>
+          </label>
+          <label>
+            Transmission
+            <select id="transmission-filter" name="transmission">
+              <option value="all">All transmissions</option>
+            </select>
+          </label>
+          <label>
+            Aspiration
+            <select id="aspiration-filter" name="aspiration">
+              <option value="all">All induction</option>
+            </select>
+          </label>
+          <label>
+            Cylinders
+            <select id="cylinders-filter" name="cylinders">
+              <option value="all">All cylinders</option>
+            </select>
+          </label>
+          <label>
+            Price
+            <select id="price-filter" name="price">
+              <option value="all">All prices</option>
+              <option value="under-60">Under $60k</option>
+              <option value="60-100">$60k-$100k</option>
+              <option value="100-plus">$100k+</option>
+            </select>
+          </label>
+          <button class="button reset" type="reset">Reset</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <caption>
+              Gas-only domestic performance vehicles. Click column headers to sort.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">
+                  <button type="button" data-sort="name">Vehicle</button>
+                </th>
+                <th scope="col">
+                  <button type="button" data-sort="horsepower">HP</button>
+                </th>
+                <th scope="col">
+                  <button type="button" data-sort="torque">Torque</button>
+                </th>
+                <th scope="col">
+                  <button type="button" data-sort="startingPrice">MSRP</button>
+                </th>
+                <th scope="col">
+                  <button type="button" data-sort="zeroToSixty">0-60</button>
+                </th>
+                <th scope="col">
+                  <button type="button" data-sort="topSpeed">Top speed</button>
+                </th>
+                <th scope="col">
+                  <button type="button" data-sort="curbWeight">Weight</button>
+                </th>
+                <th scope="col">
+                  <button type="button" data-sort="powerToWeight">lb/hp</button>
+                </th>
+                <th scope="col">Transmission</th>
+                <th scope="col">Drivetrain</th>
+                <th scope="col">Engine</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-body"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>
+          No vehicles match those filters. Clear one filter and the field opens up again.
+        </p>
+      </section>
+
+      <section class="section garage-section" id="garage">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">Vehicle cards</p>
+            <h2>Engineering Notes</h2>
+          </div>
+          <p class="muted">Manufacturer specs first; third-party data only where useful.</p>
+        </div>
+        <div class="cards-grid" id="cards-grid"></div>
+      </section>
+
+      <section class="section source-section" id="sources">
+        <div class="section-heading">
+          <p class="eyebrow">Traceability</p>
+          <h2>Sources</h2>
+        </div>
+        <div class="source-list" id="source-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Static enthusiast reference. Specs are a point-in-time comparison and can change by trim,
+        package, tire, transmission, and manufacturer updates.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
