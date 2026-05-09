@@ -371,17 +371,17 @@ th button {
 }
 
 th button::after {
-  content: "  ↕";
+  content: "  +/-";
   color: var(--muted);
 }
 
 th button[aria-sort="ascending"]::after {
-  content: "  ↑";
+  content: "  asc";
   color: var(--accent);
 }
 
 th button[aria-sort="descending"]::after {
-  content: "  ↓";
+  content: "  desc";
   color: var(--accent);
 }
 

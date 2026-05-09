@@ -319,6 +319,15 @@ const state = {
   sortDirection: "desc",
 };
 
+const ascendingDefaultSortKeys = new Set([
+  "name",
+  "startingPrice",
+  "zeroToSixty",
+  "quarterMile",
+  "curbWeight",
+  "powerToWeight",
+]);
+
 const formatters = {
   hp: (value) => (value == null ? "N/A" : `${value.toLocaleString()} hp`),
   torque: (value) => (value == null ? "N/A" : `${value.toLocaleString()} lb-ft`),
@@ -390,9 +399,11 @@ function populateFilters() {
 
 function matchesTransmission(vehicle, filterValue) {
   if (filterValue === "all") return true;
-  if (filterValue === "Manual available") return vehicle.transmission.includes("manual");
-  if (filterValue === "Automatic only") return !vehicle.transmission.includes("manual");
-  return vehicle.transmission.includes(filterValue);
+  const transmission = vehicle.transmission.toLowerCase();
+  const normalizedFilter = filterValue.toLowerCase();
+  if (filterValue === "Manual available") return transmission.includes("manual");
+  if (filterValue === "Automatic only") return !transmission.includes("manual");
+  return transmission.includes(normalizedFilter);
 }
 
 function matchesPrice(vehicle, filterValue) {
@@ -502,7 +513,7 @@ function renderCards(vehiclesToRender) {
             </div>
             <div class="source-links">
               ${vehicle.sources
-                .map((source) => `<a href="${source.url}" target="_blank" rel="noreferrer">${source.label}</a>`)
+                .map((source) => `<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label}</a>`)
                 .join("")}
             </div>
           </div>
@@ -571,13 +582,15 @@ function renderSources() {
   });
 
   sourceList.innerHTML = [...sourceMap.entries()]
-    .map(([url, label]) => `<a href="${url}" target="_blank" rel="noreferrer">${label}</a>`)
+    .map(([url, label]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`)
     .join("");
 }
 
 function renderHeroStats() {
   const highestOutput = [...withComputedData].sort((a, b) => b.horsepower - a.horsepower)[0];
-  const manualCount = withComputedData.filter((vehicle) => vehicle.transmission.includes("manual")).length;
+  const manualCount = withComputedData.filter((vehicle) =>
+    vehicle.transmission.toLowerCase().includes("manual"),
+  ).length;
   heroHp.textContent = `${highestOutput.horsepower.toLocaleString()} hp`;
   heroManuals.textContent = `${manualCount}`;
 }
@@ -623,7 +636,7 @@ document.querySelectorAll("th button[data-sort]").forEach((button) => {
       state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
     } else {
       state.sortKey = nextKey;
-      state.sortDirection = nextKey === "name" ? "asc" : "desc";
+      state.sortDirection = ascendingDefaultSortKeys.has(nextKey) ? "asc" : "desc";
     }
     render();
   });
